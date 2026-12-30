@@ -84,13 +84,13 @@ function M.menu()
         local file = gfsel.select_file("XMODEM-1K send / Select file", cur_dir)
         if file then
             -- tio.send(file, tio.C.XM_1K)
-            tio.exec_shell_command(string.format("? %s -kb %s", M.C.SX, file))
+            tio.exec_shell_command(string.format("? %s -vkb %s", M.C.SX, file))
         end
     elseif choice == iota() then
         tio.subcmd_println("Receive file with XMODEM-1K")
         local file = gfsel.entry_file("XMODEM-1K receive / Enter file", cur_dir)
         if file then
-            tio.exec_shell_command(string.format("? %s -Rb %s", M.C.RX, file))
+            tio.exec_shell_command(string.format("? %s -vRb %s", M.C.RX, file))
         end
     elseif choice == iota() then
         tio.subcmd_println("Send file with XMODEM-CRC")
@@ -121,25 +121,25 @@ function M.menu()
         local file = gfsel.select_file("YMODEM send / Select file", cur_dir)
         if file then
             -- tio.send(file, tio.C.YM_NORMAL)
-            tio.exec_shell_command(string.format("? %s -kb %s", M.C.SB, file))
+            tio.exec_shell_command(string.format("? %s -vkb %s", M.C.SB, file))
         end
     elseif choice == iota() then
         tio.subcmd_println("Receive file with YMODEM")
         local dir = gfsel.select_directory("YMODEM receive / Select directory", cur_dir)
         if dir then
-            tio.exec_shell_command(string.format("? cd %s; %s -Rb", dir, M.C.RB))
+            tio.exec_shell_command(string.format("? cd %s; %s -vRb", dir, M.C.RB))
         end
     elseif choice == iota() then
         tio.subcmd_println("Send file with ZMODEM")
         local file = gfsel.select_file("ZMODEM send / Enter file", cur_dir)
         if file then
-            tio.exec_shell_command(string.format("? %s -b %s", M.C.SZ, file))
+            tio.exec_shell_command(string.format("? %s -vb %s", M.C.SZ, file))
         end
     elseif choice == iota() then
         tio.subcmd_println("Receive file with ZMODEM")
         local dir = gfsel.select_directory("ZMODEM receive / Select directory", cur_dir)
         if dir then
-            tio.exec_shell_command(string.format("? cd %s; %s -Rb", dir, M.C.RZ))
+            tio.exec_shell_command(string.format("? cd %s; %s -vRb", dir, M.C.RZ))
         end
     elseif choice == iota() then
         tio.subcmd_println("Send file with KERMIT")
